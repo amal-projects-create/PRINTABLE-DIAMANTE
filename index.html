@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -20,9 +19,7 @@
             --main-red: #ff5d5d;
             --text-color: #f0f0f0;
         }
-
-        html,
-        body {
+        html, body {
             background-color: transparent;
             font-family: 'Poppins', sans-serif;
             color: var(--text-color);
@@ -35,11 +32,9 @@
             box-sizing: border-box;
             overflow: hidden;
         }
-
         .wrapper {
             width: 100vw;
-            height: 56.25vw;
-            /* 16:9 Aspect Ratio */
+            height: 56.25vw; /* 16:9 Aspect Ratio */
             max-height: 100vh;
             max-width: 177.78vh;
             display: flex;
@@ -47,7 +42,6 @@
             justify-content: center;
             position: relative;
         }
-
         .activity-container {
             width: 95%;
             height: 95%;
@@ -57,37 +51,27 @@
             align-items: center;
             justify-content: center;
         }
-
+        
         .title {
             font-family: 'Baloo 2', cursive;
-            font-size: clamp(24px, calc(var(--scale-factor) * 4vw), 58px);
+            font-size: clamp(24px, calc(var(--scale-factor) * 3.8vw), 54px);
             color: white;
             text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
             text-align: center;
-            margin: 0 0 calc(var(--scale-factor) * 2vh);
+            margin: 0 0 calc(var(--scale-factor) * 1.5vh);
         }
 
         .generator-layout {
             display: grid;
             grid-template-columns: 1.1fr 1fr;
-            gap: calc(var(--scale-factor) * 3vh);
+            gap: calc(var(--scale-factor) * 2.5vh);
             width: 100%;
-            height: 70vh;
-            max-height: 500px;
+            height: 65vh;
+            max-height: 480px;
         }
 
-        .input-area {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .input-row {
-            display: flex;
-            justify-content: center;
-            gap: calc(var(--scale-factor) * 1vh);
-        }
-
+        .input-area { display: flex; flex-direction: column; justify-content: space-between; }
+        .input-row { display: flex; justify-content: center; gap: calc(var(--scale-factor) * 1vh); }
         .poem-input {
             width: 100%;
             background: rgba(0, 0, 0, 0.2);
@@ -95,346 +79,230 @@
             border-radius: calc(var(--scale-factor) * 0.8vh);
             color: var(--text-color);
             font-family: 'Poppins', sans-serif;
-            font-size: clamp(12px, calc(var(--scale-factor) * 1.3vw), 20px);
-            padding: calc(var(--scale-factor) * 1vh);
+            font-size: clamp(11px, calc(var(--scale-factor) * 1.2vw), 18px);
+            padding: calc(var(--scale-factor) * 0.9vh);
             text-align: center;
             transition: all 0.2s ease;
         }
-
-        .poem-input::placeholder {
-            color: rgba(255, 255, 255, 0.4);
-        }
-
-        .poem-input:focus {
-            outline: none;
-            border-color: var(--main-orange);
-            background: rgba(0, 0, 0, 0.3);
-        }
-
-        .poem-input.error {
-            border-color: var(--main-red);
-            animation: shake 0.4s;
-        }
+        .poem-input::placeholder { color: rgba(255, 255, 255, 0.4); }
+        .poem-input:focus { outline: none; border-color: var(--main-orange); background: rgba(0,0,0,0.3); }
+        .poem-input.error { border-color: var(--main-red); animation: shake 0.4s; }
 
         .preview-area {
             background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.2);
             border-radius: calc(var(--scale-factor) * 1.5vh);
             padding: calc(var(--scale-factor) * 2.5vh);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
         }
-
         #live-preview {
             font-family: 'Baloo 2', cursive;
-            font-size: clamp(14px, calc(var(--scale-factor) * 1.8vw), 30px);
-            line-height: 1.8;
-            text-align: center;
-            white-space: pre-wrap;
-            color: var(--text-color);
+            font-size: clamp(14px, calc(var(--scale-factor) * 1.7vw), 28px);
+            line-height: 1.8; text-align: center; white-space: pre-wrap; color: var(--text-color);
         }
-
-        .preview-placeholder {
-            color: rgba(255, 255, 255, 0.5);
+        .preview-placeholder { color: rgba(255, 255, 255, 0.5); }
+        
+        /* --- NEW Author Input Area --- */
+        .author-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: calc(var(--scale-factor) * 1.5vh);
+            width: 50%;
         }
+        #author-name { font-weight: bold; }
 
         .button-group {
             display: flex;
             gap: calc(var(--scale-factor) * 2vh);
-            margin-top: calc(var(--scale-factor) * 2.5vh);
+            margin-top: calc(var(--scale-factor) * 1.5vh);
         }
-
         .button {
             padding: calc(var(--scale-factor) * 1.2vh) calc(var(--scale-factor) * 3vh);
             font-family: 'Baloo 2', cursive;
-            font-size: clamp(14px, calc(var(--scale-factor) * 1.5vw), 28px);
-            color: white;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: calc(var(--scale-factor) * 1.2vh);
-            cursor: pointer;
-            transition: all 0.2s ease-in-out;
-            background: rgba(0, 0, 0, 0.2);
+            font-size: clamp(14px, calc(var(--scale-factor) * 1.4vw), 26px);
+            color: white; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: calc(var(--scale-factor) * 1.2vh);
+            cursor: pointer; transition: all 0.2s ease-in-out; background: rgba(0,0,0,0.2);
         }
-
-        .button:disabled {
-            cursor: not-allowed;
-            opacity: 0.4;
-        }
-
-        #check-button {
-            background: rgba(0, 245, 212, 0.5);
-        }
-
-        #check-button:hover:not(:disabled) {
-            background: rgba(0, 245, 212, 0.7);
-        }
-
-        #reset-button:hover:not(:disabled) {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        #print-button {
-            background: rgba(0, 168, 232, 0.5);
-        }
-
-        #print-button:hover:not(:disabled) {
-            background: rgba(0, 168, 232, 0.7);
-        }
+        #check-button { background: rgba(0, 245, 212, 0.5); }
+        #check-button:hover { background: rgba(0, 245, 212, 0.7); }
+        #reset-button:hover { background: rgba(255, 255, 255, 0.2); }
+        #print-button { background: rgba(0, 168, 232, 0.6); display: none; }
+        #print-button:hover { background: rgba(0, 168, 232, 0.8); }
 
         .feedback-box {
-            height: calc(var(--scale-factor) * 5vh);
+            height: calc(var(--scale-factor) * 3vh);
             margin-top: calc(var(--scale-factor) * 1vh);
-            font-size: clamp(12px, calc(var(--scale-factor) * 1.3vw), 22px);
-            text-align: center;
+            font-size: clamp(12px, calc(var(--scale-factor) * 1.2vw), 20px); text-align: center;
         }
+        #error-list { color: var(--main-red); list-style: none; padding: 0; }
+        #success-message { color: var(--main-green); font-weight: bold; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 
-        #error-list {
-            color: var(--main-red);
-            list-style: none;
-            padding: 0;
-        }
-
-        #success-message {
-            color: var(--main-green);
-            font-weight: bold;
-        }
-
-        /* --- STYLES FOR PRINTING --- */
-        #printable-area {
-            display: none;
-        }
-
+        #print-area { display: none; }
         @media print {
-
-            /* Hide everything on the page */
-            body>* {
-                display: none !important;
-            }
-
-            /* Only show the printable area */
-            #printable-area {
-                display: flex !important;
-                align-items: center;
-                justify-content: center;
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100vw;
-                height: 100vh;
-                background-image: url('https://i.imgur.com/FZFb7ls.png');
-                background-size: cover;
-                background-position: center;
-            }
-
-            #print-poem-text {
-                font-family: 'Baloo 2', cursive;
-                color: white;
-                text-align: center;
-                font-size: 3.5vw;
-                /* Scales with page size */
-                line-height: 1.8;
-                white-space: pre;
-                /* Use pre for line breaks */
-                text-shadow: 2px 2px 8px black;
-                padding-top: 10vh;
-                /* Move it "a little bit below middle" */
-            }
+            body { background-color: white; }
+            .wrapper { display: none; }
+            #print-area { display: block; color: #000; }
         }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: scale(0.95);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
+        .print-container {
+            width: 100%; height: 100%; padding: 1.5cm; box-sizing: border-box;
+            border: 25px solid #4ecdc4; border-image: linear-gradient(45deg, #f38181, #fce38a, #eaffd0, #95e1d3) 1;
+            box-shadow: 0 0 0 10px #f38181; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
         }
-
-        @keyframes shake {
-
-            0%,
-            100% {
-                transform: translateX(0);
-            }
-
-            25% {
-                transform: translateX(-6px);
-            }
-
-            75% {
-                transform: translateX(6px);
-            }
-        }
+        .print-title { font-family: 'Baloo 2', cursive; font-size: 38px; font-weight: bold; color: #2a2a2a; }
+        .print-poem { font-family: 'Poppins', sans-serif; font-size: 24px; line-height: 1.8; margin: 30px 0; color: #333; }
+        .print-author { margin-top: 40px; font-size: 20px; font-weight: bold; color: #555; }
     </style>
 </head>
-
 <body>
     <div class="wrapper">
         <div class="activity-container">
-
             <h1 class="title">Diamante Poem Generator</h1>
-
             <div class="generator-layout">
                 <div class="input-area">
                     <div class="input-row"><input type="text" class="poem-input" id="noun1" placeholder="Noun 1"></div>
-                    <div class="input-row">
-                        <input type="text" class="poem-input" id="adj1" placeholder="Adjective">
-                        <input type="text" class="poem-input" id="adj2" placeholder="Adjective">
-                    </div>
-                    <div class="input-row">
-                        <input type="text" class="poem-input ing-verb" id="verb1" placeholder="-ing Verb">
-                        <input type="text" class="poem-input ing-verb" id="verb2" placeholder="-ing Verb">
-                        <input type="text" class="poem-input ing-verb" id="verb3" placeholder="-ing Verb">
-                    </div>
-                    <div class="input-row">
-                        <input type="text" class="poem-input" id="noun2" placeholder="Noun">
-                        <input type="text" class="poem-input" id="noun3" placeholder="Noun">
-                        <input type="text" class="poem-input" id="noun4" placeholder="Noun">
-                        <input type="text" class="poem-input" id="noun5" placeholder="Noun">
-                    </div>
-                    <div class="input-row">
-                        <input type="text" class="poem-input ing-verb" id="verb4" placeholder="-ing Verb">
-                        <input type="text" class="poem-input ing-verb" id="verb5" placeholder="-ing Verb">
-                        <input type="text" class="poem-input ing-verb" id="verb6" placeholder="-ing Verb">
-                    </div>
-                    <div class="input-row">
-                        <input type="text" class="poem-input" id="adj3" placeholder="Adjective">
-                        <input type="text" class="poem-input" id="adj4" placeholder="Adjective">
-                    </div>
+                    <div class="input-row"><input type="text" class="poem-input" id="adj1" placeholder="Adjective"><input type="text" class="poem-input" id="adj2" placeholder="Adjective"></div>
+                    <div class="input-row"><input type="text" class="poem-input ing-verb" id="verb1" placeholder="-ing Verb"><input type="text" class="poem-input ing-verb" id="verb2" placeholder="-ing Verb"><input type="text" class="poem-input ing-verb" id="verb3" placeholder="-ing Verb"></div>
+                    <div class="input-row"><input type="text" class="poem-input" id="noun2" placeholder="Noun"><input type="text" class="poem-input" id="noun3" placeholder="Noun"><input type="text" class="poem-input" id="noun4" placeholder="Noun"><input type="text" class="poem-input" id="noun5" placeholder="Noun"></div>
+                    <div class="input-row"><input type="text" class="poem-input ing-verb" id="verb4" placeholder="-ing Verb"><input type="text" class="poem-input ing-verb" id="verb5" placeholder="-ing Verb"><input type="text" class="poem-input ing-verb" id="verb6" placeholder="-ing Verb"></div>
+                    <div class="input-row"><input type="text" class="poem-input" id="adj3" placeholder="Adjective"><input type="text" class="poem-input" id="adj4" placeholder="Adjective"></div>
                     <div class="input-row"><input type="text" class="poem-input" id="noun6" placeholder="Noun 2 (Opposite)"></div>
                 </div>
+                <div class="preview-area"><div id="live-preview"></div></div>
+            </div>
 
-                <div class="preview-area">
-                    <div id="live-preview"></div>
-                </div>
+            <!-- NEW: Author Input Area -->
+            <div class="author-area">
+                <input type="text" class="poem-input" id="author-name" placeholder="Your Name">
             </div>
 
             <div class="button-group">
                 <button class="button" id="check-button">Check My Poem</button>
-                <button class="button" id="print-button" disabled>Print Your Poem</button>
                 <button class="button" id="reset-button">Start Over</button>
+                <button class="button" id="print-button">📄 Print My Poem!</button>
             </div>
-
+            
             <div class="feedback-box">
                 <ul id="error-list"></ul>
                 <p id="success-message" style="display: none;">🎉 Your poem follows all the rules! Great job!</p>
             </div>
-
         </div>
     </div>
-
-    <!-- Hidden element for printing -->
-    <div id="printable-area">
-        <p id="print-poem-text"></p>
+    
+    <div id="print-area">
+        <div class="print-container">
+            <h1 class="print-title">My Awesome Diamante Poem</h1>
+            <div class="print-poem" id="print-poem-content"></div>
+            <p class="print-author" id="print-author-line"></p>
+        </div>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const allInputs = document.querySelectorAll('.poem-input');
+            const authorInput = document.getElementById('author-name'); // NEW
             const livePreview = document.getElementById('live-preview');
             const checkButton = document.getElementById('check-button');
-            const printButton = document.getElementById('print-button');
             const resetButton = document.getElementById('reset-button');
+            const printButton = document.getElementById('print-button');
             const errorList = document.getElementById('error-list');
             const successMessage = document.getElementById('success-message');
+            const printPoemContent = document.getElementById('print-poem-content');
+            const printAuthorLine = document.getElementById('print-author-line'); // NEW
 
             const ids = [
-                ['noun1'],
-                ['adj1', 'adj2'],
-                ['verb1', 'verb2', 'verb3'],
-                ['noun2', 'noun3', 'noun4', 'noun5'],
-                ['verb4', 'verb5', 'verb6'],
-                ['adj3', 'adj4'],
-                ['noun6']
+                ['noun1'], ['adj1', 'adj2'], ['verb1', 'verb2', 'verb3'],
+                ['noun2', 'noun3', 'noun4', 'noun5'], ['verb4', 'verb5', 'verb6'],
+                ['adj3', 'adj4'], ['noun6']
             ];
 
-            function updatePreview() {
+            function getPoemText() {
                 let poemText = '';
+                 ids.forEach(row => {
+                    let lineText = row.map(id => document.getElementById(id).value.trim()).join(' ');
+                    poemText += lineText + '\n';
+                });
+                return poemText.trim();
+            }
+
+            function updatePreview() {
+                let poemHTML = '';
                 ids.forEach(row => {
                     let lineText = row.map(id => {
                         const input = document.getElementById(id);
                         return input.value.trim() || `<span class="preview-placeholder">${input.placeholder}</span>`;
                     }).join(' ');
-                    poemText += lineText + '\n';
+                    poemHTML += lineText + '\n';
                 });
-                livePreview.innerHTML = poemText.trim();
+                livePreview.innerHTML = poemHTML.trim();
             }
 
             function validatePoem() {
-                errorList.innerHTML = '';
-                successMessage.style.display = 'none';
-                printButton.disabled = true;
+                errorList.innerHTML = ''; successMessage.style.display = 'none'; printButton.style.display = 'none';
                 allInputs.forEach(input => input.classList.remove('error'));
+                
+                let errors = []; let isValid = true;
 
-                let errors = [];
-                let isValid = true;
-
-                allInputs.forEach(input => {
+                // Exclude author name from poem validation
+                document.querySelectorAll('.poem-input:not(#author-name)').forEach(input => {
                     if (!input.value.trim()) {
-                        if (!errors.includes('Make sure all boxes are filled.')) {
-                            errors.push('Make sure all boxes are filled.');
+                        if (!errors.includes('Make sure all poem boxes are filled.')) {
+                            errors.push('Make sure all poem boxes are filled.');
                         }
-                        input.classList.add('error');
-                        isValid = false;
+                        input.classList.add('error'); isValid = false;
                     }
                 });
 
-                const ingVerbs = document.querySelectorAll('.ing-verb');
-                ingVerbs.forEach(input => {
+                document.querySelectorAll('.ing-verb').forEach(input => {
                     if (input.value.trim() && !input.value.trim().toLowerCase().endsWith('ing')) {
                         if (!errors.includes("Check your '-ing' verbs.")) {
-                            errors.push("Check your '-ing' verbs.");
+                             errors.push("Check your '-ing' verbs.");
                         }
-                        input.classList.add('error');
-                        isValid = false;
+                        input.classList.add('error'); isValid = false;
                     }
                 });
-
+                
                 if (isValid) {
                     successMessage.style.display = 'block';
-                    printButton.disabled = false;
+                    printButton.style.display = 'inline-block';
                 } else {
                     errors.forEach(err => {
-                        const li = document.createElement('li');
-                        li.textContent = err;
-                        errorList.appendChild(li);
+                        const li = document.createElement('li'); li.textContent = err; errorList.appendChild(li);
                     });
                 }
             }
+            
+            function prepareAndPrint() {
+                // Prepare poem content
+                printPoemContent.innerHTML = getPoemText().replace(/\n/g, '<br>');
+                
+                // NEW: Prepare author line
+                const authorName = authorInput.value.trim();
+                printAuthorLine.textContent = `A Poem by: ${authorName || '____________________'}`;
 
-            function handlePrint() {
-                const printPoemContainer = document.getElementById('print-poem-text');
-                // Use innerText to get the text with line breaks
-                printPoemContainer.innerText = livePreview.innerText;
                 window.print();
             }
 
             function resetAll() {
                 allInputs.forEach(input => {
-                    input.value = '';
-                    input.classList.remove('error');
+                    input.value = ''; input.classList.remove('error');
                 });
-                errorList.innerHTML = '';
-                successMessage.style.display = 'none';
-                printButton.disabled = true;
+                errorList.innerHTML = ''; successMessage.style.display = 'none'; printButton.style.display = 'none';
                 updatePreview();
             }
 
             allInputs.forEach(input => input.addEventListener('input', updatePreview));
             checkButton.addEventListener('click', validatePoem);
-            printButton.addEventListener('click', handlePrint);
             resetButton.addEventListener('click', resetAll);
+            printButton.addEventListener('click', prepareAndPrint);
 
             updatePreview();
         });
     </script>
 </body>
-
 </html>
